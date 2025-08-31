@@ -1,0 +1,15 @@
+# @format
+
+services:
+  api:
+    build: ./services/api
+    env_file: .env
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    # for dev you can bind-mount code to auto-reload with `fastapi dev` if preferred
+
+  discord-worker:
+    build: ./services/discord_worker
+    env_file: .env
+    restart: unless-stopped
